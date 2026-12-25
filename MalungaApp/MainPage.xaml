@@ -10,7 +10,7 @@
         <VerticalStackLayout Padding="20,24" Spacing="20">
 
             <!-- BRAND HEADER -->
-            <Grid ColumnDefinitions="52,*" ColumnSpacing="12">
+            <Grid ColumnDefinitions="52,*,44" ColumnSpacing="12">
                 <Border
                     BackgroundColor="#173D32"
                     StrokeThickness="0"
@@ -43,6 +43,18 @@
                         CharacterSpacing="1.5"
                         TextColor="#718078"/>
                 </VerticalStackLayout>
+
+                <Button
+                    Grid.Column="2"
+                    Text="⚙"
+                    FontSize="22"
+                    TextColor="#173D32"
+                    BackgroundColor="#E7EEE9"
+                    CornerRadius="12"
+                    Padding="0"
+                    HeightRequest="44"
+                    WidthRequest="44"
+                    Clicked="OnSettingsClicked"/>
             </Grid>
 
             <!-- WELCOME PANEL -->
@@ -164,74 +176,122 @@
 
             <Grid
                 ColumnDefinitions="*,*"
-                RowDefinitions="Auto,Auto,Auto"
+                RowDefinitions="140,140,140"
                 ColumnSpacing="10"
                 RowSpacing="10">
 
-                <Border BackgroundColor="White" Stroke="#E1E8E2" Padding="13">
+                <Border Grid.Row="0" Grid.Column="0"
+                    Padding="0" StrokeThickness="0" HeightRequest="140">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="14"/>
                     </Border.StrokeShape>
-                    <VerticalStackLayout Spacing="6">
-                        <Label Text="01" TextColor="#24734D" FontAttributes="Bold"/>
-                        <Label Text="Buildings" FontSize="14" FontAttributes="Bold" TextColor="#173D32"/>
-                        <Label Text="Residential and commercial" FontSize="10" TextColor="#718078"/>
-                    </VerticalStackLayout>
+                    <Grid>
+                        <Image Source="buildings.jpg" Aspect="AspectFill"/>
+                        <BoxView Color="#99000000"/>
+                        <VerticalStackLayout Padding="12" VerticalOptions="End" Spacing="4">
+                            <Label Text="01" TextColor="#B9D8C9" FontAttributes="Bold"/>
+                            <Label Text="Buildings" FontSize="16" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="Residential and commercial" FontSize="10" TextColor="White"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBuildingsTapped"/>
+                    </Border.GestureRecognizers>
                 </Border>
 
-                <Border Grid.Column="1" BackgroundColor="White" Stroke="#E1E8E2" Padding="13">
+                <Border Grid.Row="0" Grid.Column="1"
+                    Padding="0" StrokeThickness="0" HeightRequest="140">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="14"/>
                     </Border.StrokeShape>
-                    <VerticalStackLayout Spacing="6">
-                        <Label Text="02" TextColor="#24734D" FontAttributes="Bold"/>
-                        <Label Text="High-rise" FontSize="14" FontAttributes="Bold" TextColor="#173D32"/>
-                        <Label Text="Multi-storey buildings" FontSize="10" TextColor="#718078"/>
-                    </VerticalStackLayout>
+                    <Grid>
+                        <Image Source="high-rise.jpg" Aspect="AspectFill"/>
+                        <BoxView Color="#99000000"/>
+                        <VerticalStackLayout Padding="12" VerticalOptions="End" Spacing="4">
+                            <Label Text="02" TextColor="#B9D8C9" FontAttributes="Bold"/>
+                            <Label Text="High-rise" FontSize="16" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="Multi-storey buildings" FontSize="10" TextColor="White"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHighRiseTapped"/>
+                    </Border.GestureRecognizers>
                 </Border>
 
-                <Border Grid.Row="1" BackgroundColor="White" Stroke="#E1E8E2" Padding="13">
+                <Border Grid.Row="1" Grid.Column="0"
+                    Padding="0" StrokeThickness="0" HeightRequest="140">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="14"/>
                     </Border.StrokeShape>
-                    <VerticalStackLayout Spacing="6">
-                        <Label Text="03" TextColor="#24734D" FontAttributes="Bold"/>
-                        <Label Text="Roads" FontSize="14" FontAttributes="Bold" TextColor="#173D32"/>
-                        <Label Text="Roadwork and earthworks" FontSize="10" TextColor="#718078"/>
-                    </VerticalStackLayout>
+                    <Grid>
+                        <Image Source="roads.jpg" Aspect="AspectFill"/>
+                        <BoxView Color="#99000000"/>
+                        <VerticalStackLayout Padding="12" VerticalOptions="End" Spacing="4">
+                            <Label Text="03" TextColor="#B9D8C9" FontAttributes="Bold"/>
+                            <Label Text="Roads" FontSize="16" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="Roadwork and earthworks" FontSize="10" TextColor="White"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRoadsTapped"/>
+                    </Border.GestureRecognizers>
                 </Border>
 
-                <Border Grid.Row="1" Grid.Column="1" BackgroundColor="White" Stroke="#E1E8E2" Padding="13">
+                <Border Grid.Row="1" Grid.Column="1"
+                    Padding="0" StrokeThickness="0" HeightRequest="140">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="14"/>
                     </Border.StrokeShape>
-                    <VerticalStackLayout Spacing="6">
-                        <Label Text="04" TextColor="#24734D" FontAttributes="Bold"/>
-                        <Label Text="Bridges" FontSize="14" FontAttributes="Bold" TextColor="#173D32"/>
-                        <Label Text="Bridge project quantities" FontSize="10" TextColor="#718078"/>
-                    </VerticalStackLayout>
+                    <Grid>
+                        <Image Source="bridges.jpg" Aspect="AspectFill"/>
+                        <BoxView Color="#99000000"/>
+                        <VerticalStackLayout Padding="12" VerticalOptions="End" Spacing="4">
+                            <Label Text="04" TextColor="#B9D8C9" FontAttributes="Bold"/>
+                            <Label Text="Bridges" FontSize="16" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="Bridge project quantities" FontSize="10" TextColor="White"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBridgesTapped"/>
+                    </Border.GestureRecognizers>
                 </Border>
 
-                <Border Grid.Row="2" BackgroundColor="White" Stroke="#E1E8E2" Padding="13">
+                <Border Grid.Row="2" Grid.Column="0"
+                    Padding="0" StrokeThickness="0" HeightRequest="140">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="14"/>
                     </Border.StrokeShape>
-                    <VerticalStackLayout Spacing="6">
-                        <Label Text="05" TextColor="#24734D" FontAttributes="Bold"/>
-                        <Label Text="Walls &amp; gates" FontSize="14" FontAttributes="Bold" TextColor="#173D32"/>
-                        <Label Text="Fences and boundaries" FontSize="10" TextColor="#718078"/>
-                    </VerticalStackLayout>
+                    <Grid>
+                        <Image Source="walls-gates.jpg" Aspect="AspectFill"/>
+                        <BoxView Color="#99000000"/>
+                        <VerticalStackLayout Padding="12" VerticalOptions="End" Spacing="4">
+                            <Label Text="05" TextColor="#B9D8C9" FontAttributes="Bold"/>
+                            <Label Text="Walls &amp; gates" FontSize="16" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="Fences and boundaries" FontSize="10" TextColor="White"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnWallsTapped"/>
+                    </Border.GestureRecognizers>
                 </Border>
 
-                <Border Grid.Row="2" Grid.Column="1" BackgroundColor="White" Stroke="#E1E8E2" Padding="13">
+                <Border Grid.Row="2" Grid.Column="1"
+                    Padding="0" StrokeThickness="0" HeightRequest="140">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="14"/>
                     </Border.StrokeShape>
-                    <VerticalStackLayout Spacing="6">
-                        <Label Text="06" TextColor="#24734D" FontAttributes="Bold"/>
-                        <Label Text="Drainage" FontSize="14" FontAttributes="Bold" TextColor="#173D32"/>
-                        <Label Text="Drainage and culverts" FontSize="10" TextColor="#718078"/>
-                    </VerticalStackLayout>
+                    <Grid>
+                        <Image Source="drainage.jpg" Aspect="AspectFill"/>
+                        <BoxView Color="#99000000"/>
+                        <VerticalStackLayout Padding="12" VerticalOptions="End" Spacing="4">
+                            <Label Text="06" TextColor="#B9D8C9" FontAttributes="Bold"/>
+                            <Label Text="Drainage" FontSize="16" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="Drainage and culverts" FontSize="10" TextColor="White"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnDrainageTapped"/>
+                    </Border.GestureRecognizers>
                 </Border>
             </Grid>
 
