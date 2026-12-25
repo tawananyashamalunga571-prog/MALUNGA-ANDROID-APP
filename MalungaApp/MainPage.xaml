@@ -205,7 +205,7 @@
                         <RoundRectangle CornerRadius="14"/>
                     </Border.StrokeShape>
                     <Grid>
-                        <Image Source="high-rise.jpg" Aspect="AspectFill"/>
+                        <Image Source="high_rise.jpg" Aspect="AspectFill"/>
                         <BoxView Color="#99000000"/>
                         <VerticalStackLayout Padding="12" VerticalOptions="End" Spacing="4">
                             <Label Text="02" TextColor="#B9D8C9" FontAttributes="Bold"/>
@@ -262,7 +262,7 @@
                         <RoundRectangle CornerRadius="14"/>
                     </Border.StrokeShape>
                     <Grid>
-                        <Image Source="walls-gates.jpg" Aspect="AspectFill"/>
+                        <Image Source="walls_gates.jpg" Aspect="AspectFill"/>
                         <BoxView Color="#99000000"/>
                         <VerticalStackLayout Padding="12" VerticalOptions="End" Spacing="4">
                             <Label Text="05" TextColor="#B9D8C9" FontAttributes="Bold"/>
