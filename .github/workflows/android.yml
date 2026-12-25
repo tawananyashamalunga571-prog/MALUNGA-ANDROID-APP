@@ -5,11 +5,11 @@ on:
   push:
     branches:
       - main
+      - malunga-build-foundation
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -31,8 +31,18 @@ jobs:
       - name: Restore project
         run: dotnet restore MalungaApp/MalungaApp.csproj -p:NuGetAudit=false
 
-      - name: Build APK
-        run: dotnet publish MalungaApp/MalungaApp.csproj -f net10.0-android -c Release -p:AndroidPackageFormats=apk -p:NuGetAudit=false
+      - name: Build signed APK
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEYSTORE_PATH: ${{ runner.temp }}/malunga-build-release.jks
+        run: |
+          set -e
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          trap 'rm -f "$KEYSTORE_PATH"' EXIT
+          dotnet publish MalungaApp/MalungaApp.csproj -f net10.0-android -c Release -p:AndroidPackageFormats=apk -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="$KEYSTORE_PATH" -p:AndroidSigningKeyAlias="$ANDROID_KEY_ALIAS" -p:AndroidSigningKeyPass="$ANDROID_KEY_PASSWORD" -p:AndroidSigningStorePass="$ANDROID_KEYSTORE_PASSWORD" -p:NuGetAudit=false
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
