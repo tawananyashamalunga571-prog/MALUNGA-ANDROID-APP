@@ -42,7 +42,7 @@ jobs:
           set -e
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
           trap 'rm -f "$KEYSTORE_PATH"' EXIT
-          dotnet publish MalungaApp/MalungaApp.csproj -f net10.0-android -c Release -p:AndroidPackageFormats=apk -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="$KEYSTORE_PATH" -p:AndroidSigningKeyAlias="$ANDROID_KEY_ALIAS" -p:AndroidSigningKeyPass="$ANDROID_KEY_PASSWORD" -p:AndroidSigningStorePass="$ANDROID_KEYSTORE_PASSWORD" -p:NuGetAudit=false
+          dotnet publish MalungaApp/MalungaApp.csproj -f net10.0-android -c Release -p:AndroidPackageFormats=apk -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="$KEYSTORE_PATH" -p:AndroidSigningKeyAlias="$ANDROID_KEY_ALIAS" -p:AndroidSigningKeyPass="$ANDROID_KEY_PASSWORD" -p:AndroidSigningStorePass="$ANDROID_KEYSTORE_PASSWORD" -p:NuGetAudit=false -v:diag
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
