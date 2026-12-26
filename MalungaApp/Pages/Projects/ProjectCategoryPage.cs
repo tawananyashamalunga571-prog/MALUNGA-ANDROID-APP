@@ -9,10 +9,16 @@ public class ProjectCategoryPage : ContentPage, IQueryAttributable
     private readonly Entry _nameEntry;
     private readonly Entry _locationEntry;
     private readonly Label _heading;
+    private readonly Label _categoryLabel;
     private readonly VerticalStackLayout _savedProjects;
 
     private static string StorageFile =>
         Path.Combine(FileSystem.AppDataDirectory, "malunga-projects.json");
+
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        WriteIndented = true
+    };
 
     public ProjectCategoryPage()
     {
@@ -30,13 +36,22 @@ public class ProjectCategoryPage : ContentPage, IQueryAttributable
         _nameEntry = new Entry
         {
             Placeholder = "Enter project name",
-            BackgroundColor = Colors.White
+            BackgroundColor = Colors.White,
+            MaxLength = 100
         };
 
         _locationEntry = new Entry
         {
             Placeholder = "Enter project location",
-            BackgroundColor = Colors.White
+            BackgroundColor = Colors.White,
+            MaxLength = 160
+        };
+
+        _categoryLabel = new Label
+        {
+            Text = _category,
+            FontSize = 15,
+            TextColor = Color.FromArgb("#176B4A")
         };
 
         var saveButton = new Button
@@ -86,13 +101,7 @@ public class ProjectCategoryPage : ContentPage, IQueryAttributable
                     FontAttributes = FontAttributes.Bold,
                     TextColor = Color.FromArgb("#52645A")
                 },
-
-                new Label
-                {
-                    Text = "Selected category",
-                    FontSize = 15,
-                    TextColor = Color.FromArgb("#176B4A")
-                },
+                _categoryLabel,
 
                 saveButton,
 
@@ -125,6 +134,7 @@ public class ProjectCategoryPage : ContentPage, IQueryAttributable
             _category = value?.ToString() ?? "Project";
             Title = _category;
             _heading.Text = $"Create {_category} project";
+            _categoryLabel.Text = _category;
         }
     }
 
@@ -141,7 +151,7 @@ public class ProjectCategoryPage : ContentPage, IQueryAttributable
 
         if (string.IsNullOrWhiteSpace(name))
         {
-            await DisplayAlert("Project name required",
+            await DisplayAlert("Name required",
                 "Please enter a project name.", "OK");
             return;
         }
@@ -166,8 +176,11 @@ public class ProjectCategoryPage : ContentPage, IQueryAttributable
 
             projects.Add(project);
 
-            var json = JsonSerializer.Serialize(projects);
-            await File.WriteAllTextAsync(StorageFile, json);
+            var json = JsonSerializer.Serialize(projects, JsonOptions);
+            var temporaryFile = StorageFile + ".tmp";
+
+            await File.WriteAllTextAsync(temporaryFile, json);
+            File.Move(temporaryFile, StorageFile, true);
 
             _nameEntry.Text = "";
             _locationEntry.Text = "";
@@ -179,8 +192,7 @@ public class ProjectCategoryPage : ContentPage, IQueryAttributable
         }
         catch (Exception ex)
         {
-            await DisplayAlert("Save failed",
-                ex.Message, "OK");
+            await DisplayAlert("Save failed", ex.Message, "OK");
         }
     }
 
@@ -207,9 +219,65 @@ public class ProjectCategoryPage : ContentPage, IQueryAttributable
             {
                 var details = new Label
                 {
-                    Text = $"{project.Type}  •  {project.Location}",
+                    Text = $"{project.Type} • {project.Location}",
                     FontSize = 13,
                     TextColor = Color.FromArgb("#52645A")
+                };
+
+                var openButton = new Button
+                {
+                    Text = "OPEN",
+                    BackgroundColor = Color.FromArgb("#176B4A"),
+                    TextColor = Colors.White,
+                    CornerRadius = 8,
+                    HorizontalOptions = LayoutOptions.Fill
+                };
+
+                openButton.Clicked += async (s, e) =>
+                {
+                    await DisplayAlert(
+                        project.Name,
+                        $"Category: {project.Type}\nLocation: {project.Location}\nMeasurement: {project.MeasurementUnit}",
+                        "CLOSE");
+                };
+
+                var deleteButton = new Button
+                {
+                    Text = "DELETE",
+                    BackgroundColor = Color.FromArgb("#FCE8E6"),
+                    TextColor = Color.FromArgb("#A12B24"),
+                    CornerRadius = 8,
+                    HorizontalOptions = LayoutOptions.Fill
+                };
+
+                deleteButton.Clicked += async (s, e) =>
+                {
+                    bool confirm = await DisplayAlert(
+                        "Delete project?",
+                        $"Delete '{project.Name}' permanently from this device?",
+                        "DELETE",
+                        "CANCEL");
+
+                    if (!confirm)
+                        return;
+
+                    var currentProjects = await ReadProjectsAsync();
+                    currentProjects.RemoveAll(p => p.Id == project.Id);
+
+                    var json = JsonSerializer.Serialize(
+                        currentProjects, JsonOptions);
+
+                    var temporaryFile = StorageFile + ".tmp";
+                    await File.WriteAllTextAsync(temporaryFile, json);
+                    File.Move(temporaryFile, StorageFile, true);
+
+                    await LoadProjectsAsync();
+                };
+
+                var buttons = new HorizontalStackLayout
+                {
+                    Spacing = 10,
+                    Children = { openButton, deleteButton }
                 };
 
                 var card = new Border
@@ -219,7 +287,7 @@ public class ProjectCategoryPage : ContentPage, IQueryAttributable
                     Padding = 15,
                     Content = new VerticalStackLayout
                     {
-                        Spacing = 6,
+                        Spacing = 8,
                         Children =
                         {
                             new Label
@@ -229,7 +297,8 @@ public class ProjectCategoryPage : ContentPage, IQueryAttributable
                                 FontAttributes = FontAttributes.Bold,
                                 TextColor = Color.FromArgb("#173D32")
                             },
-                            details
+                            details,
+                            buttons
                         }
                     }
                 };
@@ -258,6 +327,7 @@ public class ProjectCategoryPage : ContentPage, IQueryAttributable
     {
         return category switch
         {
+            "Buildings" => ConstructionProjectType.ResidentialBuilding,
             "High-rise" => ConstructionProjectType.HighRiseBuilding,
             "Roads" => ConstructionProjectType.Road,
             "Bridges" => ConstructionProjectType.Bridge,
